@@ -1,31 +1,20 @@
-# React + Vite
+# Cravely — Food Discovery & Ordering Web App
 
-This template provides a minimal setup to get React working in Vite with HMR and some ESLint rules.
+**Live Demo:** [nimble-frangipane-f07d7f.netlify.app](https://nimble-frangipane-f07d7f.netlify.app)
 
-Currently, two official plugins are available:
+Cravely is a responsive food discovery and ordering application featuring neighbourhood-based browsing, interactive Leaflet delivery maps with GPS reverse-geocoding, Zod schema validation, and persistent cart/order history.
 
-- [@vitejs/plugin-react](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react) uses [Oxc](https://oxc.rs)
-- [@vitejs/plugin-react-swc](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react-swc) uses [SWC](https://swc.rs/)
-
-## React Compiler
-
-The React Compiler is not enabled on this template because of its impact on dev & build performances. To add it, see [this documentation](https://react.dev/learn/react-compiler/installation).
-
-## Expanding the ESLint configuration
-
-If you are developing a production application, we recommend using TypeScript with type-aware lint rules enabled. Check out the [TS template](https://github.com/vitejs/vite/tree/main/packages/create-vite/template-react-ts) for information on how to integrate TypeScript and [`typescript-eslint`](https://typescript-eslint.io) in your project.
-
-## About my App!!
- 
-### Cravely — Food Discovery & Ordering Web App
-
-A React + Vite food discovery and online ordering application featuring interactive OpenStreetMap location picking, GPS auto-fill, theme-adaptive Light/Dark mode, kitchen-grouped cart management, and order history.
+## Key Features
+- **Discovery & Filtering:** Browse curated local kitchens and dishes by neighbourhood, cuisine, dietary preference, and search query.
+- **Interactive Maps & GPS:** Pin exact delivery coordinates on a Leaflet map with OpenStreetMap reverse-geocoding and a live kitchen-to-table route view on order confirmation.
+- **Authentication & Guest Access:** Sign In, Create Account, or use one-click Guest Demo Access with persistent session state.
+- **Form Validation:** Field-level schema validation powered by Zod for account registration, sign-in, and Indian mobile/address checkout inputs.
+- **Cart, Reorder & Theme Support:** Multi-kitchen bag management with promo code support, one-click reorder from past receipts, and a Light/Dark editorial theme switcher.
 
 ## Tech Stack
-- React + Vite
-- React Router
-- Leaflet & OpenStreetMap (Nominatim reverse geocoding)
-- Lucide React Icons
+- **Frontend:** React, React Router, Vite, CSS3 (Custom Properties)
+- **Maps & Geolocation:** Leaflet, OpenStreetMap Nominatim API
+- **Validation & Icons:** Zod, Lucide React
 
 ## Run Locally
 ```bash
