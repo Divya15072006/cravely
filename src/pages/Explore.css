@@ -1,0 +1,325 @@
+.explore-header {
+  padding-block: clamp(2.75rem, 5vw, 4.25rem);
+  border-bottom: 1px solid var(--border-subtle);
+  background-color: var(--bg-page);
+  transition: background-color 0.3s ease;
+}
+
+.explore-kicker {
+  font-size: 0.78rem;
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 0.16em;
+  color: var(--text-accent);
+  margin-bottom: 0.65rem;
+}
+
+.explore-title {
+  color: var(--text-primary);
+  margin-bottom: 0.85rem;
+}
+
+.explore-lead {
+  font-size: 1.025rem;
+  color: var(--text-secondary);
+  margin-bottom: 2rem;
+}
+
+/* Search & Filter Toolbar */
+.explore-controls {
+  display: flex;
+  flex-direction: column;
+  gap: 1.35rem;
+}
+
+.explore-search-bar {
+  display: flex;
+  align-items: center;
+  border: 1px solid var(--border-strong);
+  background-color: var(--bg-elevated);
+  max-width: 560px;
+  padding-inline: 1rem;
+}
+
+.explore-search-input {
+  flex: 1;
+  border: none;
+  background: transparent;
+  padding: 0.9rem 0.75rem;
+  font-family: var(--font-sans);
+  font-size: 0.95rem;
+  color: var(--text-primary);
+  outline: none;
+}
+
+.explore-search-input::placeholder {
+  color: var(--text-muted);
+}
+
+.clear-search-btn {
+  font-size: 0.8rem;
+  color: var(--color-taupe);
+  padding: 0.25rem 0.5rem;
+}
+
+.clear-search-btn:hover {
+  color: var(--color-chocolate);
+}
+
+/* Editorial Cuisine Filter Tabs */
+.filter-tabs {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.65rem 1.35rem;
+  border-top: 1px solid var(--color-border);
+  padding-top: 1.15rem;
+}
+
+.filter-tab {
+  font-size: 0.9rem;
+  color: var(--text-secondary);
+  padding-bottom: 0.35rem;
+  border-bottom: 1.5px solid transparent;
+  transition: color 0.2s ease, border-color 0.2s ease;
+}
+
+.filter-tab:hover {
+  color: var(--text-primary);
+}
+
+.filter-tab.active {
+  font-weight: 600;
+  border-bottom-color: var(--color-caramel);
+}
+
+/* Results Body */
+.explore-body {
+  padding-block: clamp(3rem, 5vw, 4.75rem);
+}
+
+.results-summary {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 2.25rem;
+  font-size: 0.9rem;
+  color: var(--color-chocolate-soft);
+}
+
+/* Restaurant Editorial Rows / Grid */
+.restaurants-list {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 3rem 2.5rem;
+}
+
+.rest-card {
+  border-top: 1px solid var(--color-border);
+  padding-top: 1.35rem;
+  display: flex;
+  flex-direction: column;
+}
+
+.rest-card-top {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 0.85rem;
+}
+
+.rest-collection-tag {
+  font-size: 0.74rem;
+  text-transform: uppercase;
+  letter-spacing: 0.14em;
+  color: var(--color-caramel);
+  font-weight: 500;
+}
+
+.bookmark-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.35rem;
+  font-size: 0.8rem;
+  color: var(--color-chocolate-soft);
+  padding: 0.25rem 0.5rem;
+  transition: color 0.2s ease;
+}
+
+.bookmark-btn:hover,
+.bookmark-btn.saved {
+  color: var(--color-chocolate);
+}
+
+.rest-img-link {
+  display: block;
+  overflow: hidden;
+  aspect-ratio: 16 / 10;
+  margin-bottom: 1.15rem;
+  background-color: var(--color-ivory-dark);
+}
+
+.rest-img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  transition: transform 0.45s ease;
+}
+
+.rest-card:hover .rest-img {
+  transform: scale(1.03);
+}
+
+.rest-heading-row {
+  display: flex;
+  justify-content: space-between;
+  align-items: baseline;
+  gap: 1rem;
+  margin-bottom: 0.45rem;
+}
+
+.rest-name {
+  font-family: var(--font-serif);
+  font-size: 1.6rem;
+  color: var(--color-chocolate);
+}
+
+.rest-price {
+  font-family: var(--font-sans);
+  font-size: 0.9rem;
+  font-weight: 500;
+  color: var(--text-accent);
+}
+
+.rest-desc {
+  font-size: 0.925rem;
+  color: var(--color-chocolate-soft);
+  margin-bottom: 1.1rem;
+  line-height: 1.55;
+}
+
+.rest-meta-footer {
+  margin-top: auto;
+  padding-top: 0.9rem;
+  border-top: 1px solid var(--color-border);
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  font-size: 0.85rem;
+  color: var(--color-chocolate-soft);
+}
+
+.view-menu-link {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.35rem;
+  font-weight: 500;
+  color: var(--text-primary);
+  border-bottom: 1px solid var(--border-strong);
+  padding-bottom: 1px;
+}
+
+/* Matching Dishes Section (When searching or browsing dishes) */
+.matching-dishes-section {
+  margin-top: 4.5rem;
+  padding-top: 3.5rem;
+  border-top: 1px solid var(--color-chocolate);
+}
+
+.matching-dishes-section h2 {
+  margin-bottom: 0.5rem;
+}
+
+.dishes-sub {
+  color: var(--color-chocolate-soft);
+  margin-bottom: 2.25rem;
+}
+
+.dishes-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 2rem 1.75rem;
+}
+
+.dish-item {
+  display: flex;
+  flex-direction: column;
+  border-bottom: 1px solid var(--color-border);
+  padding-bottom: 1.25rem;
+}
+
+.dish-img-wrap {
+  aspect-ratio: 4 / 3;
+  overflow: hidden;
+  margin-bottom: 0.9rem;
+  background-color: var(--color-ivory-dark);
+}
+
+.dish-img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.dish-kitchen-label {
+  font-size: 0.74rem;
+  text-transform: uppercase;
+  letter-spacing: 0.12em;
+  color: var(--color-taupe);
+  margin-bottom: 0.25rem;
+}
+
+.dish-title-row {
+  display: flex;
+  justify-content: space-between;
+  align-items: baseline;
+  gap: 0.75rem;
+  margin-bottom: 0.4rem;
+}
+
+.dish-name {
+  font-family: var(--font-serif);
+  font-size: 1.25rem;
+}
+
+.dish-price {
+  font-weight: 500;
+  font-size: 0.95rem;
+}
+
+.dish-desc {
+  font-size: 0.875rem;
+  color: var(--color-chocolate-soft);
+  margin-bottom: 1rem;
+  line-height: 1.5;
+}
+
+.quick-add-btn {
+  margin-top: auto;
+  align-self: flex-start;
+  display: inline-flex;
+  align-items: center;
+  gap: 0.4rem;
+  border: 1px solid var(--border-strong);
+  padding: 0.5rem 1rem;
+  font-size: 0.85rem;
+  font-weight: 500;
+  color: var(--text-primary);
+  transition: background-color 0.2s ease, color 0.2s ease;
+}
+
+.quick-add-btn:hover {
+  background-color: var(--text-primary);
+  color: var(--bg-page);
+}
+
+.empty-state {
+  padding-block: 3.5rem;
+  border-top: 1px solid var(--color-border);
+}
+
+@media (max-width: 900px) {
+  .restaurants-list,
+  .dishes-grid {
+    grid-template-columns: 1fr;
+  }
+}

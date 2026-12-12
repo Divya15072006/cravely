@@ -1,0 +1,220 @@
+.navbar {
+  position: sticky;
+  top: 0;
+  z-index: 60;
+  background-color: var(--bg-navbar);
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
+  border-bottom: 1px solid var(--border-subtle);
+  transition: background-color 0.3s ease, border-color 0.3s ease;
+}
+
+.navbar-inner {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  height: 80px;
+  gap: 1.5rem;
+}
+
+.navbar-left {
+  display: flex;
+  align-items: center;
+  gap: 1.75rem;
+}
+
+.brand-wordmark {
+  font-family: var(--font-serif);
+  font-size: 1.95rem;
+  letter-spacing: -0.03em;
+  color: var(--text-primary);
+}
+
+.brand-wordmark span {
+  color: var(--color-caramel);
+}
+
+.location-pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.45rem;
+  padding: 0.42rem 0.85rem;
+  border: 1px solid var(--border-subtle);
+  font-size: 0.85rem;
+  color: var(--text-primary);
+  background-color: transparent;
+  transition: border-color 0.2s ease;
+}
+
+.location-pill:hover {
+  border-color: var(--border-strong);
+}
+
+.location-select {
+  border: none;
+  background: transparent;
+  font-family: var(--font-sans);
+  font-size: 0.85rem;
+  font-weight: 500;
+  color: var(--text-primary);
+  cursor: pointer;
+  outline: none;
+}
+
+.location-select option {
+  background-color: var(--bg-page);
+  color: var(--text-primary);
+}
+
+/* Elevated Center Navigation Group */
+.navbar-nav-group {
+  display: flex;
+  align-items: center;
+  gap: 0.45rem;
+  padding: 0.3rem;
+  border: 1px solid var(--border-subtle);
+  background-color: var(--bg-surface-alt);
+  list-style: none;
+}
+
+.nav-link {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.45rem;
+  font-size: 0.9rem;
+  font-weight: 500;
+  color: var(--text-secondary);
+  padding: 0.48rem 1.15rem;
+  transition: background-color 0.2s ease, color 0.2s ease;
+}
+
+.nav-link:hover {
+  color: var(--text-primary);
+  background-color: rgba(213, 161, 125, 0.14);
+}
+
+.nav-link.active {
+  background-color: var(--color-chocolate);
+  color: var(--color-ivory);
+}
+
+[data-theme='dark'] .nav-link.active {
+  background-color: var(--color-caramel);
+  color: var(--color-chocolate);
+}
+
+/* Right Actions: Search, Theme Toggle, Profile & Cart */
+.navbar-actions {
+  display: flex;
+  align-items: center;
+  gap: 0.65rem;
+}
+
+.icon-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.45rem;
+  color: var(--text-primary);
+  font-size: 0.875rem;
+  padding: 0.5rem 0.7rem;
+  border: 1px solid transparent;
+  transition: background-color 0.2s ease, border-color 0.2s ease;
+}
+
+.icon-btn:hover {
+  background-color: var(--bg-surface-alt);
+  border-color: var(--border-subtle);
+}
+
+.theme-toggle-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.4rem;
+  padding: 0.48rem 0.8rem;
+  border: 1px solid var(--border-subtle);
+  font-size: 0.825rem;
+  font-weight: 500;
+  color: var(--text-primary);
+  transition: background-color 0.2s ease, border-color 0.2s ease;
+}
+
+.theme-toggle-btn:hover {
+  background-color: var(--bg-surface-alt);
+  border-color: var(--border-strong);
+}
+
+.cart-btn {
+  border: 1px solid var(--border-strong);
+  padding: 0.48rem 0.95rem;
+  font-weight: 500;
+}
+
+.cart-count {
+  background-color: var(--color-chocolate);
+  color: var(--color-ivory);
+  font-size: 0.75rem;
+  font-weight: 600;
+  padding: 0.1rem 0.45rem;
+  line-height: 1.25;
+}
+
+[data-theme='dark'] .cart-count {
+  background-color: var(--color-caramel);
+  color: var(--color-chocolate);
+}
+
+/* Mobile Menu Button & Drawer */
+.mobile-menu-btn {
+  display: none;
+  color: var(--text-primary);
+  padding: 0.45rem;
+  border: 1px solid var(--border-subtle);
+}
+
+.mobile-drawer {
+  display: none;
+  border-top: 1px solid var(--border-subtle);
+  background-color: var(--bg-page);
+  padding: 1.25rem var(--gutter) 1.75rem;
+}
+
+.mobile-drawer-links {
+  list-style: none;
+  display: flex;
+  flex-direction: column;
+  gap: 0.65rem;
+  margin-bottom: 1.25rem;
+}
+
+.mobile-drawer-link {
+  display: block;
+  padding: 0.65rem 0.85rem;
+  font-size: 1rem;
+  font-weight: 500;
+  color: var(--text-primary);
+  border-left: 2px solid transparent;
+}
+
+.mobile-drawer-link.active {
+  border-left-color: var(--color-caramel);
+  background-color: var(--bg-surface-alt);
+}
+
+@media (max-width: 980px) {
+  .navbar-nav-group,
+  .location-pill,
+  .theme-label-text {
+    display: none;
+  }
+
+  .mobile-menu-btn {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+  }
+
+  .mobile-drawer.open {
+    display: block;
+  }
+}

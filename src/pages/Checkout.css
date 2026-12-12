@@ -1,0 +1,404 @@
+/* =========================================================
+   CHECKOUT & ORDER CONFIRMATION PAGE
+   ========================================================= */
+.checkout-page {
+  padding-block: clamp(3rem, 5vw, 4.75rem);
+}
+
+.checkout-header {
+  padding-bottom: 1.75rem;
+  border-bottom: 1px solid var(--border-strong);
+  margin-bottom: 2.75rem;
+}
+
+.checkout-kicker {
+  font-size: 0.78rem;
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 0.16em;
+  color: var(--text-accent);
+  margin-bottom: 0.45rem;
+}
+
+.checkout-grid {
+  display: grid;
+  grid-template-columns: 1.25fr 0.75fr;
+  gap: clamp(2.5rem, 5vw, 4.5rem);
+  align-items: start;
+}
+
+.form-section {
+  margin-bottom: 2.5rem;
+}
+
+.form-section-title {
+  font-size: 1.45rem;
+  margin-bottom: 1.25rem;
+  padding-bottom: 0.65rem;
+  border-bottom: 1px solid var(--border-subtle);
+}
+
+.field-row {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 1.25rem;
+}
+
+.form-field {
+  margin-bottom: 1.25rem;
+}
+
+.field-label {
+  display: block;
+  font-size: 0.78rem;
+  font-weight: 500;
+  text-transform: uppercase;
+  letter-spacing: 0.12em;
+  color: var(--text-secondary);
+  margin-bottom: 0.45rem;
+}
+
+.field-input {
+  width: 100%;
+  border: 1px solid var(--border-subtle);
+  background-color: var(--bg-elevated);
+  padding: 0.85rem 1rem;
+  font-family: var(--font-sans);
+  font-size: 0.95rem;
+  color: var(--text-primary);
+  outline: none;
+  transition: border-color 0.2s ease;
+}
+
+.field-input:focus {
+  border-color: var(--border-strong);
+}
+
+/* Delivery Timing Selector */
+.timing-options {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 1rem;
+}
+
+.timing-card {
+  border: 1px solid var(--border-subtle);
+  background-color: var(--bg-elevated);
+  padding: 1rem 1.15rem;
+  text-align: left;
+  transition: border-color 0.2s ease, background-color 0.2s ease;
+}
+
+.timing-card.selected {
+  border-color: var(--border-strong);
+  background-color: var(--bg-surface-alt);
+}
+
+.timing-card strong {
+  display: block;
+  font-weight: 500;
+  color: var(--text-primary);
+  margin-bottom: 0.2rem;
+}
+
+.timing-card span {
+  font-size: 0.825rem;
+  color: var(--text-secondary);
+}
+
+.demo-payment-notice {
+  padding: 1.15rem 1.35rem;
+  background-color: var(--bg-surface-alt);
+  border-left: 3px solid var(--color-caramel);
+  font-size: 0.9rem;
+  color: var(--text-secondary);
+}
+
+/* Right Column Summary */
+.checkout-summary {
+  background-color: var(--color-truffle);
+  color: var(--color-ivory);
+  border: 1px solid rgba(246, 238, 229, 0.16);
+  padding: 2.15rem;
+  position: sticky;
+  top: 100px;
+}
+
+.checkout-summary h2 {
+  color: var(--color-ivory);
+  font-size: 1.5rem;
+  padding-bottom: 1rem;
+  border-bottom: 1px solid rgba(246, 238, 229, 0.18);
+  margin-bottom: 1.25rem;
+}
+
+.checkout-items-mini {
+  display: flex;
+  flex-direction: column;
+  gap: 0.85rem;
+  padding-bottom: 1.25rem;
+  border-bottom: 1px solid rgba(246, 238, 229, 0.18);
+  margin-bottom: 1.25rem;
+}
+
+.mini-item-line {
+  display: flex;
+  justify-content: space-between;
+  gap: 1rem;
+  font-size: 0.9rem;
+}
+
+.mini-item-name {
+  color: var(--color-ivory);
+}
+
+.mini-item-qty {
+  color: var(--color-caramel);
+  margin-right: 0.45rem;
+}
+
+.place-order-btn {
+  width: 100%;
+  background-color: var(--color-caramel);
+  color: var(--color-chocolate);
+  padding: 1rem 1.25rem;
+  font-weight: 600;
+  font-size: 0.95rem;
+  margin-top: 1.5rem;
+  transition: opacity 0.2s ease;
+}
+
+.place-order-btn:hover {
+  opacity: 0.92;
+}
+
+/* =========================================================
+   ORDER CONFIRMATION INTERFACE (BALANCED 2-COLUMN SPREAD)
+   ========================================================= */
+.confirmation-spread {
+  display: grid;
+  grid-template-columns: 1.2fr 0.8fr;
+  gap: clamp(2rem, 4vw, 3.5rem);
+  align-items: start;
+}
+
+.confirmation-box {
+  border: 1px solid var(--border-strong);
+  padding: clamp(2rem, 3.5vw, 2.75rem);
+  background-color: var(--bg-elevated);
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+}
+
+.confirmation-badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+  font-size: 0.78rem;
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 0.16em;
+  color: var(--text-accent);
+  margin-bottom: 0.85rem;
+}
+
+.confirmation-title {
+  color: var(--text-primary);
+  margin-bottom: 0.85rem;
+}
+
+.confirmation-lead {
+  color: var(--text-secondary);
+  margin-bottom: 2rem;
+  line-height: 1.65;
+}
+
+.status-timeline {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 1.25rem;
+  padding-block: 1.5rem;
+  border-top: 1px solid var(--border-subtle);
+  border-bottom: 1px solid var(--border-subtle);
+  margin-bottom: 1.75rem;
+}
+
+.timeline-step {
+  padding-left: 0.85rem;
+  border-left: 2px solid var(--border-subtle);
+}
+
+.timeline-step.active {
+  border-left-color: var(--color-caramel);
+}
+
+.timeline-step strong {
+  display: block;
+  font-size: 0.925rem;
+  color: var(--text-primary);
+  margin-bottom: 0.2rem;
+}
+
+.timeline-step span {
+  font-size: 0.825rem;
+  color: var(--text-muted);
+}
+
+.confirmation-receipt-summary {
+  font-size: 0.925rem;
+  color: var(--text-secondary);
+  line-height: 1.6;
+}
+
+.confirmation-actions {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 1rem;
+  margin-top: 2rem;
+}
+
+.confirm-primary-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  background-color: var(--color-chocolate);
+  color: var(--color-ivory);
+  border: 1px solid var(--color-chocolate);
+  padding: 0.85rem 1.5rem;
+  font-size: 0.9rem;
+  font-weight: 500;
+  transition: opacity 0.2s ease;
+}
+
+[data-theme='dark'] .confirm-primary-btn {
+  background-color: var(--color-caramel);
+  color: var(--color-chocolate);
+  border-color: var(--color-caramel);
+}
+
+.confirm-primary-btn:hover {
+  opacity: 0.9;
+}
+
+.confirm-secondary-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  background-color: transparent;
+  color: var(--text-primary);
+  border: 1px solid var(--border-strong);
+  padding: 0.85rem 1.5rem;
+  font-size: 0.9rem;
+  font-weight: 500;
+  transition: background-color 0.2s ease;
+}
+
+.confirm-secondary-btn:hover {
+  background-color: var(--bg-surface-alt);
+}
+
+/* Right Column: Compact, Well-Padded Thank-You Card */
+.thankyou-editorial-card {
+  background-color: var(--color-truffle);
+  color: var(--color-ivory);
+  padding: 2.25rem 2.5rem;
+  display: flex;
+  flex-direction: column;
+  gap: 1.35rem;
+  border: 1px solid rgba(213, 161, 125, 0.35);
+}
+
+.thankyou-kicker {
+  font-size: 0.76rem;
+  text-transform: uppercase;
+  letter-spacing: 0.16em;
+  color: var(--color-caramel);
+  margin-bottom: 0.45rem;
+}
+
+.thankyou-heading {
+  font-family: var(--font-serif);
+  font-size: clamp(1.75rem, 2.5vw, 2.2rem);
+  line-height: 1.15;
+  color: var(--color-ivory);
+  margin-bottom: 0.75rem;
+}
+
+.thankyou-heading em {
+  font-style: italic;
+  color: var(--color-caramel);
+}
+
+.thankyou-note {
+  font-size: 0.925rem;
+  color: var(--color-taupe);
+  line-height: 1.6;
+  margin-bottom: 1.25rem;
+}
+
+.thankyou-dishes-strip {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 0.75rem;
+  margin-bottom: 1.25rem;
+}
+
+.thankyou-dish-thumb {
+  width: 100%;
+  aspect-ratio: 4 / 3;
+  object-fit: cover;
+  border: 1px solid rgba(213, 161, 125, 0.35);
+}
+
+.thankyou-privilege-box {
+  padding: 1rem 1.2rem;
+  background-color: rgba(246, 238, 229, 0.08);
+  border-left: 3px solid var(--color-caramel);
+}
+
+.thankyou-privilege-box span {
+  display: block;
+  font-size: 0.72rem;
+  text-transform: uppercase;
+  letter-spacing: 0.14em;
+  color: var(--color-caramel);
+  margin-bottom: 0.25rem;
+}
+
+.thankyou-privilege-box p {
+  font-size: 0.875rem;
+  color: var(--color-ivory);
+  line-height: 1.5;
+}
+
+.thankyou-signature {
+  padding-top: 1.1rem;
+  border-top: 1px solid rgba(246, 238, 229, 0.16);
+  display: flex;
+  justify-content: space-between;
+  align-items: baseline;
+  font-size: 0.85rem;
+  color: var(--color-taupe);
+}
+
+.thankyou-signature strong {
+  font-family: var(--font-serif);
+  font-weight: 400;
+  font-size: 1.2rem;
+  color: var(--color-ivory);
+}
+
+@media (max-width: 960px) {
+  .checkout-grid,
+  .confirmation-spread {
+    grid-template-columns: 1fr;
+  }
+
+  .field-row,
+  .timing-options,
+  .status-timeline {
+    grid-template-columns: 1fr;
+  }
+}

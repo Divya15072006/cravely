@@ -1,0 +1,235 @@
+/* =========================================================
+   1. DESIGN TOKENS — LIGHT MODE (Warm Ivory & Cocoa)
+   ========================================================= */
+:root,
+[data-theme='light'] {
+  color-scheme: light;
+
+  /* Core Brand Palette */
+  --color-chocolate: #351F1C;
+  --color-ivory: #F6EEE5;
+  --color-caramel: #D5A17D;
+  --color-taupe: #B7A18D;
+
+  /* Related Culinary Shades (Espresso, Truffle, Cinnamon, Hazelnut, Almond Cream) */
+  --color-espresso: #1A0E0C;
+  --color-truffle: #261614;
+  --color-cinnamon: #B56B45;
+  --color-hazelnut: #7A5C52;
+  --color-almond: #EDE1D2;
+
+  /* Semantic Surface & Text Tokens */
+  --bg-page: #F6EEE5;
+  --bg-surface-alt: #EDE1D2;
+  --bg-elevated: #FBF6F0;
+  --bg-navbar: rgba(246, 238, 229, 0.9);
+  --bg-spotlight: rgba(251, 246, 240, 0.94);
+  --bg-inverse: #351F1C;
+  --bg-inverse-soft: #4A2E2A;
+
+  --text-primary: #351F1C;
+  --text-secondary: #4A2E2A;
+  --text-muted: #6E544C;
+  --text-accent: #9C5A38;
+  --text-on-inverse: #F6EEE5;
+
+  --border-subtle: rgba(53, 31, 28, 0.18);
+  --border-strong: #351F1C;
+
+  /* Component Token Aliases */
+  --color-chocolate-soft: var(--text-secondary);
+  --color-ivory-dark: var(--bg-surface-alt);
+  --color-text-muted: var(--text-muted);
+  --color-caramel-dark: var(--text-accent);
+  --color-border: var(--border-subtle);
+
+  /* Typography */
+  --font-serif: 'Fraunces', Georgia, serif;
+  --font-sans: 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, sans-serif;
+
+  /* Layout Spacing */
+  --container-max: 1440px;
+  --gutter: clamp(1.5rem, 4vw, 3.5rem);
+}
+
+/* =========================================================
+   2. DARK MODE (Roasted Espresso, Dark Truffle & Warm Ivory)
+   ========================================================= */
+[data-theme='dark'] {
+  color-scheme: dark;
+
+  /* Keep raw brand colours constant so dark cards keep Warm Ivory text */
+  --color-chocolate: #351F1C;
+  --color-ivory: #F6EEE5;
+  --color-caramel: #D5A17D;
+  --color-taupe: #C2AC99;
+
+  /* Semantic Theme Tokens */
+  --bg-page: #1A0E0C;
+  --bg-surface-alt: #261614;
+  --bg-elevated: #2E1B18;
+  --bg-navbar: rgba(26, 14, 12, 0.92);
+  --bg-spotlight: rgba(38, 22, 20, 0.94);
+  --bg-inverse: #120908;
+  --bg-inverse-soft: #261614;
+
+  --text-primary: #F6EEE5;
+  --text-secondary: #E6D6C7;
+  --text-muted: #C2AC99;
+  --text-accent: #D5A17D;
+  --text-on-inverse: #F6EEE5;
+
+  --border-subtle: rgba(246, 238, 229, 0.18);
+  --border-strong: #D5A17D;
+}
+
+/* =========================================================
+   DARK MODE CONTRAST OVERRIDES ACROSS ALL PAGES
+   ========================================================= */
+[data-theme='dark'] .confirmation-box,
+[data-theme='dark'] .dish-modal,
+[data-theme='dark'] .field-input,
+[data-theme='dark'] .kitchen-note-input,
+[data-theme='dark'] .menu-nav-strip {
+  background-color: var(--bg-elevated);
+  color: var(--text-primary);
+  border-color: var(--border-subtle);
+}
+
+[data-theme='dark'] .timing-card.selected,
+[data-theme='dark'] .demo-payment-notice {
+  background-color: var(--bg-surface-alt);
+  color: var(--text-primary);
+  border-color: var(--color-caramel);
+}
+
+[data-theme='dark'] .timing-card strong,
+[data-theme='dark'] .menu-dish-price,
+[data-theme='dark'] .menu-cat-link,
+[data-theme='dark'] .rest-save-action,
+[data-theme='dark'] .customize-btn,
+[data-theme='dark'] .confirm-secondary-btn,
+[data-theme='dark'] .reorder-btn,
+[data-theme='dark'] .back-nav-link,
+[data-theme='dark'] .timeline-step strong {
+  color: var(--text-primary);
+  border-color: var(--border-strong);
+}
+
+[data-theme='dark'] .timing-card span,
+[data-theme='dark'] .menu-dish-desc,
+[data-theme='dark'] .rest-detail-desc,
+[data-theme='dark'] .confirmation-lead,
+[data-theme='dark'] .confirmation-receipt-summary,
+[data-theme='dark'] .past-order-items,
+[data-theme='dark'] .past-order-address,
+[data-theme='dark'] .saved-kitchen-meta,
+[data-theme='dark'] .field-label {
+  color: var(--text-secondary);
+}
+
+[data-theme='dark'] .confirm-primary-btn,
+[data-theme='dark'] .modal-add-btn {
+  background-color: var(--color-caramel);
+  color: var(--color-chocolate);
+  border-color: var(--color-caramel);
+}
+
+/* =========================================================
+   3. CSS RESET, SELECTION & BASE STYLES
+   ========================================================= */
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+/* Brand-matched Caramel text selection */
+::selection {
+  background-color: var(--color-caramel);
+  color: var(--color-chocolate);
+}
+
+html {
+  font-size: 16px;
+  scroll-behavior: smooth;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+body {
+  min-height: 100vh;
+  background-color: var(--bg-page);
+  color: var(--text-primary);
+  font-family: var(--font-sans);
+  line-height: 1.6;
+  overflow-x: hidden;
+  transition: background-color 0.3s ease, color 0.3s ease;
+}
+
+/* =========================================================
+   4. EDITORIAL TYPOGRAPHY HIERARCHY
+   ========================================================= */
+h1,
+h2,
+h3,
+.font-serif {
+  font-family: var(--font-serif);
+  font-weight: 400;
+  line-height: 1.12;
+  color: var(--text-primary);
+  font-variation-settings: 'SOFT' 50, 'WONK' 0;
+}
+
+h1 {
+  font-size: clamp(2.5rem, 5vw, 4.25rem);
+  letter-spacing: -0.02em;
+}
+
+h2 {
+  font-size: clamp(1.85rem, 3.2vw, 2.75rem);
+  letter-spacing: -0.015em;
+}
+
+h3 {
+  font-size: clamp(1.35rem, 2vw, 1.75rem);
+}
+
+.summary-total-amount {
+  font-family: var(--font-sans);
+  font-weight: 600;
+}
+
+p {
+  max-width: 65ch;
+}
+
+a {
+  color: inherit;
+  text-decoration: none;
+}
+
+button {
+  font-family: var(--font-sans);
+  cursor: pointer;
+  border: none;
+  background: none;
+}
+
+img {
+  display: block;
+  max-width: 100%;
+  height: auto;
+}
+
+/* =========================================================
+   5. REUSABLE LAYOUT UTILITIES
+   ========================================================= */
+.container {
+  width: 100%;
+  max-width: var(--container-max);
+  margin-inline: auto;
+  padding-inline: var(--gutter);
+}

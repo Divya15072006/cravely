@@ -1,0 +1,145 @@
+/* =========================================================
+   USER PROFILE (SAVED KITCHENS & PAST ORDERS)
+   ========================================================= */
+.profile-page {
+  padding-block: clamp(3rem, 5vw, 4.75rem);
+}
+
+.profile-header {
+  padding-bottom: 1.75rem;
+  border-bottom: 1px solid var(--color-chocolate);
+  margin-bottom: 3rem;
+}
+
+.profile-kicker {
+  font-size: 0.78rem;
+  text-transform: uppercase;
+  letter-spacing: 0.16em;
+  color: var(--color-caramel);
+  margin-bottom: 0.45rem;
+}
+
+.profile-grid {
+  display: grid;
+  grid-template-columns: 1fr 1.2fr;
+  gap: clamp(2.5rem, 5vw, 4.5rem);
+  align-items: start;
+}
+
+.profile-section-title {
+  font-size: 1.55rem;
+  margin-bottom: 1.5rem;
+  padding-bottom: 0.65rem;
+  border-bottom: 1px solid var(--color-border);
+}
+
+.saved-list {
+  display: flex;
+  flex-direction: column;
+  gap: 1.25rem;
+}
+
+.saved-kitchen-card {
+  display: flex;
+  gap: 1.15rem;
+  padding-bottom: 1.25rem;
+  border-bottom: 1px solid var(--color-border);
+  align-items: center;
+}
+
+.saved-kitchen-thumb {
+  width: 84px;
+  height: 84px;
+  object-fit: cover;
+  flex-shrink: 0;
+}
+
+.saved-kitchen-info {
+  flex: 1;
+}
+
+.saved-kitchen-name {
+  font-family: var(--font-serif);
+  font-size: 1.25rem;
+  margin-bottom: 0.2rem;
+}
+
+.saved-kitchen-meta {
+  font-size: 0.85rem;
+  color: var(--color-chocolate-soft);
+  margin-bottom: 0.5rem;
+}
+
+.past-orders-list {
+  display: flex;
+  flex-direction: column;
+  gap: 1.5rem;
+}
+
+.past-order-card {
+  border: 1px solid var(--color-border);
+  padding: 1.5rem;
+}
+
+.past-order-top {
+  display: flex;
+  justify-content: space-between;
+  align-items: baseline;
+  margin-bottom: 0.65rem;
+}
+
+.past-order-id {
+  font-size: 0.8rem;
+  text-transform: uppercase;
+  letter-spacing: 0.12em;
+  color: var(--color-caramel);
+  font-weight: 500;
+}
+
+.past-order-date {
+  font-size: 0.825rem;
+  color: var(--color-taupe);
+}
+
+.past-order-items {
+  font-size: 0.925rem;
+  color: var(--color-chocolate);
+  margin-bottom: 0.5rem;
+}
+
+.past-order-address {
+  font-size: 0.85rem;
+  color: var(--color-chocolate-soft);
+  margin-bottom: 1.15rem;
+}
+
+.past-order-footer {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding-top: 0.9rem;
+  border-top: 1px solid var(--color-border);
+}
+
+.reorder-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.4rem;
+  border: 1px solid var(--color-chocolate);
+  padding: 0.45rem 0.95rem;
+  font-size: 0.85rem;
+  font-weight: 500;
+  color: var(--color-chocolate);
+  transition: background-color 0.2s ease, color 0.2s ease;
+}
+
+.reorder-btn:hover {
+  background-color: var(--color-chocolate);
+  color: var(--color-ivory);
+}
+
+@media (max-width: 900px) {
+  .profile-grid {
+    grid-template-columns: 1fr;
+  }
+}

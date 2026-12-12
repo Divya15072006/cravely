@@ -1,0 +1,51 @@
+.cravely-map-wrapper {
+  position: relative;
+  width: 100%;
+  border: 1px solid var(--border-strong);
+  background-color: var(--bg-surface-alt);
+  overflow: hidden;
+}
+
+.cravely-map-canvas {
+  width: 100%;
+  height: 100%;
+  z-index: 1;
+}
+
+/* Warm Editorial Tint on Map Tiles so they match Chocolate, Ivory & Caramel */
+[data-theme='light'] .cravely-map-canvas .leaflet-tile-pane {
+  filter: sepia(0.22) saturate(0.85) contrast(0.96);
+}
+
+[data-theme='dark'] .cravely-map-canvas .leaflet-tile-pane {
+  filter: invert(1) hue-rotate(185deg) sepia(0.35) brightness(0.82) contrast(1.08);
+}
+
+.cravely-map-hint {
+  position: absolute;
+  bottom: 0.75rem;
+  left: 0.75rem;
+  z-index: 400;
+  background-color: var(--bg-spotlight);
+  color: var(--text-primary);
+  border: 1px solid var(--border-subtle);
+  padding: 0.35rem 0.75rem;
+  font-size: 0.78rem;
+  font-weight: 500;
+  pointer-events: none;
+}
+
+/* Custom Brand Pin */
+.cravely-pin {
+  width: 18px;
+  height: 18px;
+  border-radius: 50%;
+  background-color: #D5A17D;
+  border: 3px solid #351F1C;
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.35);
+}
+
+.cravely-pin.kitchen {
+  background-color: #351F1C;
+  border-color: #D5A17D;
+}
