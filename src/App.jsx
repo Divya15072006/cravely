@@ -10,7 +10,26 @@ import Checkout from './pages/Checkout';
 import Profile from './pages/Profile';
 import Auth from './pages/Auth';
 import { LOCATIONS } from './data/mockData';
+import { apiRequest } from './services/api';
 import './App.css';
+
+function normalizeOrder(order) {
+  return {
+    ...order,
+    orderId: order.orderCode || order.orderId,
+    address: order.deliveryAddress || order.address,
+    finalTotal: order.totalAmount ?? order.finalTotal,
+    date:
+      order.date ||
+      (order.createdAt
+        ? new Date(order.createdAt).toLocaleDateString('en-IN', {
+            day: 'numeric',
+            month: 'short',
+            year: 'numeric',
+          })
+        : ''),
+  };
+}
 
 function App() {
   const [selectedLocation, setSelectedLocation] = useState(LOCATIONS[0]);
@@ -77,6 +96,28 @@ function App() {
     }
   }, [currentUser]);
 
+  // Fetch order history from MongoDB when a real user is signed in
+  useEffect(() => {
+    const token = localStorage.getItem('cravely_token');
+    if (!currentUser || currentUser.isGuest || !token) return;
+
+    let isCancelled = false;
+
+    apiRequest('/api/orders')
+      .then((data) => {
+        if (!isCancelled && Array.isArray(data)) {
+          setOrders(data.map(normalizeOrder));
+        }
+      })
+      .catch(() => {
+        // Keep local fallback if offline
+      });
+
+    return () => {
+      isCancelled = true;
+    };
+  }, [currentUser]);
+
   useEffect(() => {
     localStorage.setItem('cravely_cart', JSON.stringify(cart));
   }, [cart]);
@@ -102,7 +143,10 @@ function App() {
   };
 
   const handleLogout = () => {
+    localStorage.removeItem('cravely_token');
+    localStorage.removeItem('cravely_orders');
     setCurrentUser(null);
+    setOrders([]);
     showToast('Signed out');
   };
 
@@ -161,7 +205,7 @@ function App() {
   };
 
   const handlePlaceOrder = (newOrder) => {
-    setOrders((prev) => [newOrder, ...prev]);
+    setOrders((prev) => [normalizeOrder(newOrder), ...prev]);
     setCart([]);
   };
 

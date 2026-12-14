@@ -1,9 +1,10 @@
 import { useState, useMemo, useEffect } from 'react';
 import { Link } from 'react-router-dom';
 import { CheckCircle2, ArrowLeft, LocateFixed } from 'lucide-react';
-import { LOCATIONS, LOCATION_COORDS } from '../data/mockData';
+import { LOCATION_COORDS } from '../data/mockData';
 import CravelyMap from '../components/CravelyMap';
 import { checkoutSchema, formatZodErrors } from '../utils/validationSchemas';
+import { apiRequest } from '../services/api';
 import './Checkout.css';
 
 const FREE_DELIVERY_THRESHOLD = 800;
@@ -28,6 +29,8 @@ function Checkout({ cart, selectedLocation, onPlaceOrder, currentUser }) {
   const [deliveryCoords, setDeliveryCoords] = useState(defaultCoords);
   const [locatingGps, setLocatingGps] = useState(false);
   const [fieldErrors, setFieldErrors] = useState({});
+  const [orderError, setOrderError] = useState('');
+  const [isPlacing, setIsPlacing] = useState(false);
   const [confirmedOrder, setConfirmedOrder] = useState(null);
 
   // Auto-fill name if user logs in before completing checkout
@@ -97,9 +100,9 @@ function Checkout({ cart, selectedLocation, onPlaceOrder, currentUser }) {
     );
   };
 
-  const handleSubmitOrder = (e) => {
+  const handleSubmitOrder = async (e) => {
     e.preventDefault();
-    if (cart.length === 0) return;
+    if (cart.length === 0 || isPlacing) return;
 
     const validation = checkoutSchema.safeParse({
       customerName,
@@ -114,6 +117,7 @@ function Checkout({ cart, selectedLocation, onPlaceOrder, currentUser }) {
     }
 
     setFieldErrors({});
+    setOrderError('');
 
     const newOrder = {
       orderId: `CRV-${Math.floor(100000 + Math.random() * 900000)}`,
@@ -136,8 +140,47 @@ function Checkout({ cart, selectedLocation, onPlaceOrder, currentUser }) {
       finalTotal,
     };
 
-    onPlaceOrder(newOrder);
-    setConfirmedOrder(newOrder);
+    const isAuthenticatedUser =
+      currentUser &&
+      !currentUser.isGuest &&
+      Boolean(localStorage.getItem('cravely_token'));
+
+    if (!isAuthenticatedUser) {
+      onPlaceOrder(newOrder);
+      setConfirmedOrder(newOrder);
+      return;
+    }
+
+    setIsPlacing(true);
+    try {
+      const apiPayload = {
+        ...newOrder,
+        orderCode: newOrder.orderId,
+        deliveryAddress: newOrder.address,
+        totalAmount: newOrder.finalTotal,
+      };
+
+      const savedOrder = await apiRequest('/api/orders', {
+        method: 'POST',
+        body: JSON.stringify(apiPayload),
+      });
+
+      const finalOrder = {
+        ...newOrder,
+        ...savedOrder,
+        orderId: savedOrder.orderCode || newOrder.orderId,
+        address: savedOrder.deliveryAddress || newOrder.address,
+        finalTotal: savedOrder.totalAmount ?? newOrder.finalTotal,
+        date: savedOrder.date || newOrder.date,
+      };
+
+      onPlaceOrder(finalOrder);
+      setConfirmedOrder(finalOrder);
+    } catch (err) {
+      setOrderError(err.message || 'Could not place order. Please try again.');
+    } finally {
+      setIsPlacing(false);
+    }
   };
 
   // Order Confirmation View with Live Kitchen-to-Table Route Map
@@ -592,9 +635,9 @@ function Checkout({ cart, selectedLocation, onPlaceOrder, currentUser }) {
             <div className="form-section">
               <h2 className="form-section-title">3. Demonstration Order Notice</h2>
               <p className="demo-payment-notice">
-                Cravely is currently running in frontend demonstration mode. No real
-                payment is processed—submitting this form simulates placing your
-                order and records it in your profile history.
+                Cravely is currently running in demonstration mode. No real
+                payment is processed—submitting this form places your order and
+                saves it to your account history.
               </p>
             </div>
           </div>
@@ -637,8 +680,24 @@ function Checkout({ cart, selectedLocation, onPlaceOrder, currentUser }) {
               <span className="summary-total-amount">{formatINR(finalTotal)}</span>
             </div>
 
-            <button type="submit" className="place-order-btn">
-              Confirm &amp; Place Order
+            {orderError && (
+              <p
+                style={{
+                  color: 'var(--text-accent)',
+                  fontSize: '0.82rem',
+                  marginBottom: '0.75rem',
+                }}
+              >
+                {orderError}
+              </p>
+            )}
+
+            <button
+              type="submit"
+              className="place-order-btn"
+              disabled={isPlacing}
+            >
+              {isPlacing ? 'Placing Order...' : 'Confirm & Place Order'}
             </button>
           </aside>
         </form>

@@ -5,9 +5,8 @@ import {
   signUpSchema,
   formatZodErrors,
 } from '../utils/validationSchemas';
+import { apiRequest } from '../services/api';
 import './Auth.css';
-
-const USERS_STORAGE_KEY = 'cravely_registered_users';
 
 function Auth({ onLogin }) {
   const [mode, setMode] = useState('login'); // 'login' | 'signup'
@@ -16,6 +15,7 @@ function Auth({ onLogin }) {
   const [password, setPassword] = useState('');
   const [fieldErrors, setFieldErrors] = useState({});
   const [formError, setFormError] = useState('');
+  const [isSubmitting, setIsSubmitting] = useState(false);
 
   const navigate = useNavigate();
   const location = useLocation();
@@ -27,7 +27,7 @@ function Auth({ onLogin }) {
     setFormError('');
   };
 
-  const handleSubmit = (e) => {
+  const handleSubmit = async (e) => {
     e.preventDefault();
     setFieldErrors({});
     setFormError('');
@@ -43,69 +43,60 @@ function Auth({ onLogin }) {
     }
 
     const normalizedEmail = validation.data.email.toLowerCase();
-    const savedUsers = JSON.parse(
-      localStorage.getItem(USERS_STORAGE_KEY) || '[]'
-    );
+    setIsSubmitting(true);
 
-    if (mode === 'signup') {
-      const alreadyExists = savedUsers.some(
-        (u) => u.email === normalizedEmail
-      );
-      if (alreadyExists) {
-        setFieldErrors({
-          email: 'An account with this email already exists. Try signing in.',
-        });
-        return;
-      }
+    try {
+      const endpoint =
+        mode === 'signup' ? '/api/auth/signup' : '/api/auth/login';
+      const requestBody =
+        mode === 'signup'
+          ? {
+              name: validation.data.fullName,
+              email: normalizedEmail,
+              password: validation.data.password,
+            }
+          : {
+              email: normalizedEmail,
+              password: validation.data.password,
+            };
 
-      const newUser = {
-        name: validation.data.fullName,
-        email: normalizedEmail,
-        password: validation.data.password,
+      const data = await apiRequest(endpoint, {
+        method: 'POST',
+        body: JSON.stringify(requestBody),
+      });
+
+      localStorage.setItem('cravely_token', data.token);
+      localStorage.removeItem('cravely_registered_users');
+
+      onLogin({
+        id: data.user.id,
+        name: data.user.name,
+        email: data.user.email,
         joinedDate: new Date().toLocaleDateString('en-IN', {
           month: 'short',
           year: 'numeric',
         }),
-      };
-
-      localStorage.setItem(
-        USERS_STORAGE_KEY,
-        JSON.stringify([...savedUsers, newUser])
-      );
-
-      onLogin({
-        name: newUser.name,
-        email: newUser.email,
-        joinedDate: newUser.joinedDate,
         isGuest: false,
       });
       navigate(redirectTo);
-      return;
+    } catch (err) {
+      if (mode === 'signup' && err.message.toLowerCase().includes('already')) {
+        setFieldErrors({
+          email: 'An account with this email already exists. Try signing in.',
+        });
+      } else {
+        setFormError(
+          err.message ||
+            'Invalid email or password. Create an account or use Guest Mode below.'
+        );
+      }
+    } finally {
+      setIsSubmitting(false);
     }
-
-    // Sign In Mode
-    const matchedUser = savedUsers.find(
-      (u) =>
-        u.email === normalizedEmail && u.password === validation.data.password
-    );
-
-    if (!matchedUser) {
-      setFormError(
-        'Invalid email or password. Create an account or use Guest Mode below.'
-      );
-      return;
-    }
-
-    onLogin({
-      name: matchedUser.name,
-      email: matchedUser.email,
-      joinedDate: matchedUser.joinedDate,
-      isGuest: false,
-    });
-    navigate(redirectTo);
   };
 
   const handleGuestLogin = () => {
+    localStorage.removeItem('cravely_token');
     onLogin({
       name: 'Guest Diner',
       email: 'guest@cravely.app',
@@ -261,8 +252,18 @@ function Auth({ onLogin }) {
                 )}
               </div>
 
-              <button type="submit" className="auth-submit-btn">
-                {mode === 'login' ? 'Sign In to Cravely' : 'Create Account'}
+              <button
+                type="submit"
+                className="auth-submit-btn"
+                disabled={isSubmitting}
+              >
+                {isSubmitting
+                  ? mode === 'login'
+                    ? 'Signing In...'
+                    : 'Creating Account...'
+                  : mode === 'login'
+                    ? 'Sign In to Cravely'
+                    : 'Create Account'}
               </button>
             </form>
 
