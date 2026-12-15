@@ -14,14 +14,25 @@ const ai = new GoogleGenAI({});
 
 app.use(
   cors({
-    origin: [
-      'http://localhost:5173',
-      process.env.CLIENT_URL,
-      'https://nimble-frangipane-f07d7f.netlify.app',
-    ].filter(Boolean),
+    origin: (origin, callback) => {
+      const allowedOrigins = [
+        'http://localhost:5173',
+        process.env.CLIENT_URL,
+        'https://nimble-frangipane-f07d7f.netlify.app',
+      ].filter(Boolean);
+
+      if (
+        !origin ||
+        allowedOrigins.includes(origin) ||
+        origin.endsWith('--nimble-frangipane-f07d7f.netlify.app')
+      ) {
+        callback(null, true);
+      } else {
+        callback(new Error('Not allowed by CORS'));
+      }
+    },
   })
 );
-app.use(express.json());
 
 const protect = (req, res, next) => {
   const authHeader = req.headers.authorization;
