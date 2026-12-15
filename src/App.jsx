@@ -2,6 +2,7 @@ import { useState, useEffect } from 'react';
 import { BrowserRouter, Routes, Route, Link } from 'react-router-dom';
 import Navbar from './components/Navbar';
 import Footer from './components/Footer';
+import ChatWidget from './components/ChatWidget';
 import Home from './pages/Home';
 import Explore from './pages/Explore';
 import RestaurantDetails from './pages/RestaurantDetails';
@@ -309,12 +310,14 @@ function App() {
 
       <Footer />
 
+      <ChatWidget />
+
       {toastMessage && (
         <div
           role="status"
           style={{
             position: 'fixed',
-            bottom: '1.75rem',
+            bottom: '5.25rem',
             right: '1.75rem',
             backgroundColor: 'var(--color-chocolate)',
             color: 'var(--color-ivory)',
