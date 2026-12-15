@@ -33,6 +33,7 @@ app.use(
     },
   })
 );
+app.use(express.json());
 
 const protect = (req, res, next) => {
   const authHeader = req.headers.authorization;
@@ -127,7 +128,7 @@ const sleep = (ms) => new Promise((resolve) => setTimeout(resolve, ms));
 
 app.post('/api/chat', async (req, res) => {
   try {
-    const { messages } = req.body;
+    const { messages } = req.body || {};
 
     if (!Array.isArray(messages) || messages.length === 0) {
       return res.status(400).json({ error: 'Messages array is required.' });
